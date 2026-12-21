@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b3f">
+  <meta name="description" content="Record your voice, see a live transcript, edit it, and copy or download your notes.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Voice Notes — Record & Transcribe</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Voice Notes home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z"/><path d="M8 15v1a8 8 0 0 0 16 0v-1M16 24v4m-5 0h10"/></svg>
+        </span>
+        <span class="brand-text">Voice<span>Notes</span></span>
+      </a>
+      <button id="installBtn" class="install-button" type="button" hidden>Install app</button>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR POCKET VOICE NOTEPAD</p>
+        <h1>Speak it.<br><span>Keep every word.</span></h1>
+        <p class="hero-sub">Record a thought or a lecture. Watch it turn into editable text you can copy in one tap.</p>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="mic-disc"><svg viewBox="0 0 64 64"><path d="M32 10a8 8 0 0 0-8 8v13a8 8 0 0 0 16 0V18a8 8 0 0 0-8-8Z"/><path d="M17 30v2a15 15 0 0 0 30 0v-2M32 47v8m-9 0h18"/></svg></div>
+        <div class="wave wave-one"></div><div class="wave wave-two"></div>
+        <span class="spark spark-a"></span><span class="spark spark-b"></span>
+      </div>
+    </section>
+
+    <section class="recorder-card" aria-labelledby="recordTitle">
+      <div class="card-heading">
+        <div>
+          <p class="section-label">RECORDING STUDIO</p>
+          <h2 id="recordTitle">Start a new note</h2>
+        </div>
+        <span id="statePill" class="state-pill"><span class="state-dot"></span><span id="stateText">Ready</span></span>
+      </div>
+
+      <div class="record-controls">
+        <button id="recordBtn" class="record-button" type="button" aria-label="Start recording">
+          <span class="record-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></span>
+          <span id="recordBtnText">Start recording</span>
+        </button>
+        <div id="timer" class="timer" aria-live="polite">00:00</div>
+      </div>
+
+      <div class="record-meta">
+        <label class="language-picker" for="languageSelect">
+          <span class="language-icon" aria-hidden="true">文</span>
+          <span class="select-wrap">
+            <span class="select-label">Transcription language</span>
+            <select id="languageSelect" aria-label="Transcription language">
+              <option value="en-IN">English (India)</option>
+              <option value="hi-IN">Hindi</option>
+              <option value="en-US">English (US)</option>
+              <option value="bn-IN">Bengali</option>
+              <option value="gu-IN">Gujarati</option>
+              <option value="kn-IN">Kannada</option>
+              <option value="ml-IN">Malayalam</option>
+              <option value="mr-IN">Marathi</option>
+              <option value="pa-IN">Punjabi</option>
+              <option value="ta-IN">Tamil</option>
+              <option value="te-IN">Telugu</option>
+              <option value="ur-IN">Urdu</option>
+            </select>
+          </span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </label>
+        <span class="live-indicator"><span class="live-dot"></span> Live text, when supported</span>
+      </div>
+
+      <div class="privacy-choice">
+        <label class="privacy-toggle" for="allowOnlineTranscription">
+          <input id="allowOnlineTranscription" type="checkbox">
+          <span class="toggle-track" aria-hidden="true"><span></span></span>
+          <span class="privacy-choice-copy">
+            <strong>Allow online speech recognition</strong>
+            <small>Off by default. If enabled, your browser's speech provider may process the audio. On-device recognition is preferred when available.</small>
+          </span>
+        </label>
+      </div>
+
+      <div id="statusMessage" class="status-message" role="status" aria-live="polite">On-device recognition only by default. Choose a language, then tap Start recording.</div>
+      <div id="supportNotice" class="support-notice" role="note" hidden></div>
+      <button id="installModelBtn" class="model-button" type="button" hidden>Download on-device language pack</button>
+
+      <div id="audioPanel" class="audio-panel" hidden>
+        <div class="audio-panel-head">
+          <span class="audio-label"><span class="audio-wave-icon">♫</span> Your recording</span>
+          <button id="downloadAudioBtn" class="text-button small" type="button">Download audio</button>
+        </div>
+        <audio id="audioPlayer" controls preload="metadata"></audio>
+      </div>
+    </section>
+
+    <section class="transcript-card" aria-labelledby="transcriptTitle">
+      <div class="transcript-heading">
+        <div>
+          <p class="section-label">YOUR TRANSCRIPT</p>
+          <h2 id="transcriptTitle">Words, ready to use.</h2>
+        </div>
+        <div class="word-counter" aria-live="polite"><strong id="wordCount">0</strong><span>words</span></div>
+      </div>
+      <div class="textarea-wrap">
+        <textarea id="transcript" spellcheck="true" placeholder="Your transcription will appear here… You can also tap here and use your Android keyboard’s microphone to dictate."></textarea>
+        <span class="edit-hint">Tap to edit</span>
+      </div>
+      <div class="transcript-footer">
+        <span id="saveStatus" class="save-status"><span class="saved-check">✓</span> Saved on this device</span>
+        <span id="charCount" class="char-count">0 characters</span>
+      </div>
+      <div class="action-row">
+        <button id="copyBtn" class="primary-action" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg>
+          <span>Copy text</span>
+        </button>
+        <button id="downloadTextBtn" class="secondary-action" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+          <span>Save .txt</span>
+        </button>
+        <button id="clearBtn" class="icon-action" type="button" aria-label="Clear transcript" title="Clear transcript" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 3v6m4-6v6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="how-card">
+      <div class="how-icon" aria-hidden="true">i</div>
+      <div>
+        <h3>Quick tips for better transcription</h3>
+        <ul>
+          <li>Use Chrome on Android and allow microphone access.</li>
+          <li>Speak clearly, in a quiet place, and select the language you are speaking.</li>
+          <li>Keep the app open while recording; review the text before copying.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="privacy-note">
+      <span class="privacy-lock" aria-hidden="true">⌑</span>
+      <p><strong>Where your voice goes:</strong> The app records audio in this browser's memory; it is not uploaded by the app and is cleared when the page is closed unless you download it. The transcript is saved in this browser's local storage until you clear it. On-device recognition keeps speech on your device when supported. If you turn on online recognition, the browser's speech provider may receive/process audio. Android keyboard dictation follows your keyboard/provider settings.</p>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
